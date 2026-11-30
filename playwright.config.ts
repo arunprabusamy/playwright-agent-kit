@@ -4,7 +4,7 @@ import path from "path";
 import { UI_AUTH_FILE } from "@constants/auth.constants";
 import type { ApiTestOptions } from "@fixtures/api.fixture";
 
-dotenv.config({ path: path.resolve(__dirname, "env", ".env.dev") });
+dotenv.config({ path: path.resolve(__dirname, "env", ".env.example") });
 const baseUrl = process.env.BASE_URL;
 if (!baseUrl) throw new Error("BASE_URL is required");
 
