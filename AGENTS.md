@@ -17,6 +17,13 @@ If two rules appear to conflict, `page-objects.md` governs page-object code and 
 
 Automated checks (ESLint rules, a pre-commit gate and a Claude Code hook) enforce the rules above. Never turn them off to get your work past them; read `.agent/hooks/README.md` for what they cover and when disabling one is allowed.
 
+## Authentication and fixtures
+
+- Login runs once in the `setup` project (`tests/auth.setup.ts`), and every browser project reuses the saved session. Tests start logged in by default.
+- When creating a new test, log in first, then inspect the page, so the elements match what the test will see. If the test uses `freshPage`, inspect it logged out.
+- Use `freshPage` (`fixtures/pages.fixture.ts`) for a clean page with no stored session. It is the way to run a UI test without login.
+- Use `unauthRequest` (`fixtures/api.fixture.ts`) for API tests without a token. There is no fixture named `unauth`.
+
 ## Code comments
 
 - Match the comment style and density of the surrounding code.
